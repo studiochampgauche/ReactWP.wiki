@@ -1,4 +1,5 @@
-```- src
+```
+- src
 	- built
 	- themes
 		- the-theme
