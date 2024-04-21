@@ -1,4 +1,4 @@
-# Utils PHP
+# Utils
 
 ## Use `get_field()` function of ACF differently.
 ```
