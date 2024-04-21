@@ -1,0 +1,1 @@
+- Using the last version of Gulp 5.0.0 is breaking gulp-fontmin. For this reason, we conserve 4.0.2
