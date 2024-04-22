@@ -13,7 +13,7 @@
 	    - inc
 		  - template-parts
 		    - front-page.php
-			- maintenance.php
+		    - maintenance.php
 	    - front-page.php
 		- index.php
 		- style.css
