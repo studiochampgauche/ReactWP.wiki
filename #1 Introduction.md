@@ -4,4 +4,4 @@ The project has a mentality that limits the use of plugins, keeping administrati
 
 
 > [!NOTE]
-> Although our mentality is to use as few extensions as possible, you can install whatever you like without limitation. Just keep in mind that the project has only sense if you dev your own codes around ACF and some JS modules instead of use multiple differents plugins.
+> Although our mentality is to use as few extensions as possible, you can install whatever you like without limitation. Just keep in mind that the project has only sense if you dev your own codes around ACF and some Node modules instead of use multiple differents WordPress plugins.
