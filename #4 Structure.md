@@ -3,17 +3,17 @@
   - built
   - themes
     - the-theme
-	  - fonts
-	  - images
-	  - js
-	    - App.js
-	  - scss
-	    - App.scss
-	  - template
-	    - inc
-		  - template-parts
-		    - front-page.php
-		    - maintenance.php
+      - fonts
+      - images
+      - js
+        - App.js
+      - scss
+        - App.scss
+      - template
+        - inc
+          - template-parts
+            - front-page.php
+            - maintenance.php
         - front-page.php
         - index.php
         - style.css
