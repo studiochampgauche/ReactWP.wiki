@@ -7,4 +7,4 @@
 7. Start working
 
 > [!IMPORTANT]
-> If you have some problems with npm run get-wordpress or other commands. Please, use [Git Bash](https://git-scm.com/downloads) instead of your current terminal.
+> If you have some problems with the command npm run get-wordpress or other commands. Please, use [Git Bash](https://git-scm.com/downloads) instead of your current terminal.
