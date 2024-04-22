@@ -14,9 +14,9 @@
 		  - template-parts
 		    - front-page.php
 		    - maintenance.php
-	    - front-page.php
-		- index.php
-		- style.css
+        - front-page.php
+        - index.php
+        - style.css
   - wp-config.php
 - wp-admin
 - wp-content
