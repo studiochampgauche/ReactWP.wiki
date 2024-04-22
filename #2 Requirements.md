@@ -1,7 +1,7 @@
 - NodeJS (tested with v20.12.2)
 - ACF Pro 6.2.6 or higher
 - PHP Version 8.2 or higher
-- Our Core plugin nammed "Champ Gauche Core" (included in the repo)
+- Our Core plugin named "Champ Gauche Core" (included in the repo)
 - A premium or commercial subscription to the GSAP Club. (Only if you conserve the Smooth Scroller of GSAP)
 
 > [!WARNING]  
