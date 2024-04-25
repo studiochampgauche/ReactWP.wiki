@@ -1,6 +1,8 @@
+***2024-04-25***
+The Webback mode has been change for `development` instead of `production`
+
 ***2024-04-22***
 - You can now install the latest version of WordPress directly with `npm run get-wordpress`
-
 
 ***2024-04-21***
 - v3 branch has take the place of Master branch. Master branch has been removed and the v3 has been renamed to master.
