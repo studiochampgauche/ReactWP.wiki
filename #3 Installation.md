@@ -10,4 +10,4 @@
 > If you have some problems with the command `npm run get-wordpress` or other commands. Please, use [Git Bash](https://git-scm.com/downloads) instead of your current terminal.
 
 > [!WARNING]
-> You need to run prod command each time you add a new fonts or images.
+> You need to run prod command each time you add/edit a font or image not imported in your JS File.
