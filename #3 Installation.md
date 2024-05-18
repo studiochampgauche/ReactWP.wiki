@@ -10,4 +10,4 @@
 > If you have some problems with the command `npm run get-wordpress` or other commands. Please, use [Git Bash](https://git-scm.com/downloads) instead of your current terminal.
 
 > [!WARNING]
-> You need to run prod command each time you add/edit a font or image not imported in your JS File.
+> You need to run prod command each time you add/edit a font or image that you want compress for the first time or you don't import in your JS File. When you import an image from your JS, the images is copied in `src` directory to your production theme without compression.
