@@ -1,6 +1,6 @@
 ```
 - src
-  - built
+  - constructor
   - themes
     - the-theme
       - fonts
@@ -23,7 +23,7 @@
 - wp-includes
 ```
 
-***`src > built`***
+***`src > constructor`***
 
 Place for your node modules and files configs like gulpfile.js, webpack.config.js, package.json, .npmrc and others you want.
 
