@@ -9,7 +9,9 @@ npm run watch:prod
 npm run build:watch:dev
 npm run build:watch:prod
 ```
-Check the package.json for more informations.
+Put a look on the package.json file inner `src > constructor` for more informations.
+
+- `built` directory has been renamed to `constructor`
 
 ***2024-05-18***
 - SCSS Mixin "break()" has upgraded. You can now manage your media queries like that:
