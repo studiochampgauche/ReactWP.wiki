@@ -1,4 +1,6 @@
 ***2024-06-20***
+- Fixed: when you set default for scg::source, the index.php and front-page.php files were affected by the change. We have added `'url' => false` to counter this fact.
+
 - Command lines has been updated. You can now use:
 ```
 npm run get:wp
