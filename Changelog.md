@@ -21,7 +21,7 @@ npm run watch:prod
 - ***Modules added:*** image-minimizer-webpack-plugin, imagemin, imagemin-gifsicle, imagemin-jpegtran, imagemin-mozjpeg, imagemin-optipng, imagemin-pngquant, imagemin-svgo
 
 > [!NOTE]
-> Optimization work only with the production mode.
+> Optimization work only with the production mode. (Production mode need to be used only when you are ready to push online because this mode take more time to proceed.
 
 ***2024-06-20***
 - Fixed: when you set default for scg::source, the index.php and front-page.php files were affected by the change. We have added `'url' => false` to counter this fact.
