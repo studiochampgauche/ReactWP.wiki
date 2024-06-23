@@ -6,5 +6,5 @@
 6. If is the first setup for your project, run `npm run build:dev` or `npm run watch:dev` in `src > constructor`. If not, continue watching with `npm run watch:dev`.
 7. Start working
 
-> [!IMPORTANT]
+> [!NOTE]
 > If you have some problems with the command `npm run get:wp` or other commands. Please, use [Git Bash](https://git-scm.com/downloads) instead of your current terminal.
