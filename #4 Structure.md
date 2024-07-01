@@ -3,12 +3,16 @@
   - constructor
   - themes
     - the-theme
-      - fonts
-      - images
-      - js
-        - App.js
-      - scss
-        - App.scss
+      - es
+        - js
+          - App.js
+        - scss
+          - App.scss
+      - medias
+        - audios
+        - fonts
+        - images
+        - videos
       - template
         - inc
           - template-parts
@@ -35,10 +39,10 @@ All your theme folders. Each theme need to be like above for work properly:
 - You need to copy template files from "the-theme" folder
 - App.js and App.scss can be empty
 
-***`src > themes > YOUR_THEME > js`***
+***`src > themes > YOUR_THEME > es > js`***
 
 .js extension works good with ESM and the import resolve to your node modules.
 
-***`src > themes > YOUR_THEME > scss`***
+***`src > themes > YOUR_THEME > es > scss`***
 
-You can rename the folder to `sass` and your extension too for start working in SASS instead of SCSS.
+You can rename the folder and extensions to `sass` for start working in SASS instead of SCSS.
