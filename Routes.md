@@ -424,16 +424,28 @@ A stable route payload also makes it easier to:
 - preload route-specific assets
 - extend the framework later
 
-### `window.loader` is not a route source of truth
+### `window.loader` is not the route source of truth
 
-`window.loader` only stores technical runtime state such as:
+`window.loader` stores technical runtime state for the loader pipeline.
 
-- `download`
-- `display`
-- `init`
-- `isLoaded`
+Depending on the property, this state can be either:
+- a promise, such as `download`, `display`, `fonts`, `medias`, or `init`
+- or a plain state value, such as `isLoaded`
 
-It should not become the place where route business logic lives.
+These values can be used to coordinate loading steps.
+
+Examples:
+
+- `window.loader.download.then(...)`
+- `window.loader.display.then(...)`
+- `window.loader.fonts.then(...)`
+
+However, `window.loader` should not become the place where route business logic lives.
+
+The active route itself should remain owned by:
+
+- `CURRENT_ROUTE` during boot
+- `RouteContext` during runtime
 
 ## Summary
 
