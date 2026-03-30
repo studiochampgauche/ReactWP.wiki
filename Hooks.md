@@ -84,8 +84,8 @@ add_filter('rwp_critical_fonts', function($fonts){
 
 For more detail, see:
 
-- `ASSETS.md`
-- `LOADER.md`
+- [`ASSETS`](https://github.com/studiochampgauche/ReactWP/wiki/Assets)
+- [`LOADER`](https://github.com/studiochampgauche/ReactWP/wiki/Loader)
 
 ## `rwp_critical_medias`
 
@@ -113,8 +113,8 @@ add_filter('rwp_critical_medias', function($medias){
 
 For more detail, see:
 
-- `ASSETS.md`
-- `LOADER.md`
+- [`ASSETS`](https://github.com/studiochampgauche/ReactWP/wiki/Assets)
+- [`LOADER`](https://github.com/studiochampgauche/ReactWP/wiki/Loader)
 
 ## `rwp_allowed_rest_routes`
 
@@ -178,7 +178,7 @@ add_filter('rwp_wp_head', function($wp_heads){
 
 For more detail, see:
 
-- `SEO.md`
+- [`SEO`](https://github.com/studiochampgauche/ReactWP/wiki/SEO)
 
 ## Important native hooks used by ReactWP
 
