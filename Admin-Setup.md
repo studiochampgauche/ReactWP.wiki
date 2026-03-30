@@ -125,7 +125,3 @@ It currently handles:
 - theme location registration
 - media group configuration
 - React template configuration
-
-In short:
-
-- `ADMIN-SETUP.md` documents the framework configuration layer behind several other ReactWP systems
