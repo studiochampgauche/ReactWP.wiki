@@ -150,7 +150,7 @@ The important part is:
 
 For more detail, see:
 
-- [`LOADER.md`](https://github.com/studiochampgauche/ReactWP/wiki/Loader)
+- [`LOADER`](https://github.com/studiochampgauche/ReactWP/wiki/Loader)
 
 ## Customize page transitions
 
