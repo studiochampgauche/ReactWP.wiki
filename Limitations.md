@@ -1,4 +1,4 @@
-# Known Limitations
+# Limitations
 
 This document lists current limitations and intentional tradeoffs in ReactWP so expectations stay clear and realistic.
 
