@@ -161,7 +161,3 @@ It provides:
 - support for URL or filesystem output
 - support for stylesheet or template theme roots
 - cleaner asset path generation across the project
-
-In short:
-
-- use `rwp::source()` when you want predictable theme asset references
