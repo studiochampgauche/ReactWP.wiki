@@ -247,7 +247,3 @@ The main custom ReactWP hooks are:
 - `rwp_wp_head`
 
 These are the main framework extension points for frontend config, assets, REST access, and server-side SEO tag output.
-
-In short:
-
-- use `HOOKS.md` as the map of public extension points
