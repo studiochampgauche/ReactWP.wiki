@@ -2,72 +2,174 @@
 
 Welcome to the ReactWP wiki.
 
-This wiki is meant to document how ReactWP works internally and how to build on top of it.
+This documentation is meant to explain how the framework works, how its main systems fit together, and where to customize or extend it.
 
-ReactWP is a hybrid WordPress + React framework where:
+ReactWP is a hybrid WordPress + React foundation where:
 
-- WordPress remains responsible for content, server context, and editorial data
-- React powers the runtime application layer, transitions, and templates
-- the loader, route system, and asset pipeline work together to support modern interactive frontends
+- WordPress provides content, query context, and the initial route
+- React provides the application layer, route rendering, transitions, and runtime behavior
+- the loader, cache, and asset systems coordinate the visual experience around each route
 
-## What this wiki covers
+## Start here
 
-The goal of this wiki is to explain the architecture behind ReactWP in a practical way.
+If you are new to ReactWP, start with these pages:
 
-It focuses on:
+- [[Getting Started]]
+- [[Project Structure]]
+- [[Current State]]
+- [[Known Limitations]]
 
-- how routes are created and updated
-- how the loader works
-- how transitions are handled
-- how route data moves from PHP to REST to React
-- how critical assets are declared and displayed
+Then continue with the core runtime docs:
 
-## Current documentation
+- [[Routes]]
+- [[Loader]]
+- [[Page Transitions]]
+- [[Templates]]
+- [[SEO]]
 
-- [Routes](./ROUTES)  
+## Core runtime
+
+These pages explain how the frontend application behaves at runtime:
+
+- [[Routes]]
   Explains how ReactWP resolves, creates, and updates routes across WordPress, REST, and React.
+- [[Loader]]
+  Explains critical asset loading, preload vs display, media rendering, and loader animation behavior.
+- [[Page Transitions]]
+  Explains the navigation pipeline, route blocking, cleanup, proceed timing, and enter/leave animations.
+- [[Cache]]
+  Explains `RWPCache`, in-memory reuse, Cache Storage, pending request deduplication, and invalidation.
+- [[Assets]]
+  Explains critical asset declarations, route-selected groups, and the structure expected by the loader.
+- [[Templates]]
+  Explains how route payloads resolve React templates and what props templates receive.
+- [[Template Conventions]]
+  Recommends a clear strategy for naming, assigning, and organizing templates.
+- [[SEO]]
+  Explains the hybrid SEO model across PHP-rendered head output and client-side meta updates.
+- [[REST API]]
+  Explains REST route access policy and the current `/reactwp/v1/route` endpoint.
+- [[Globals]]
+  Explains the main globals used by the framework and how to interpret them.
+- [[Hooks]]
+  Lists the main extension points exposed by ReactWP and where they are used.
 
-## Suggested reading order
+## PHP API
 
-If you are discovering the project, this is a good order to follow:
+These pages explain the PHP helpers exposed by the ReactWP mu-plugin:
 
-1. Read the main [README](./README)
-2. Read [Routes](./ROUTES)
-3. Continue with loader and transition documentation as the wiki expands
+- [[PHP API]]
+  Overview of the public `rwp::...` facade.
+- [[Fields and Replacements]]
+  Explains `rwp::field()` and the replacement system used across PHP and REST output.
+- [[Content Queries]]
+  Explains `rwp::cpt()` and the shared query defaults system.
+- [[Menus]]
+  Explains `rwp::menu()`, theme locations, and menu-related conventions.
+- [[Sources]]
+  Explains `rwp::source()` for theme-relative paths and URLs.
+- [[Sanitizing and Escaping]]
+  Explains `rwp::sanitize()` and `rwp::escape()`.
 
-## ReactWP at a glance
+## Framework setup
 
-At a high level, ReactWP works like this:
+These pages explain the project-level setup behavior provided by the mu-plugin and framework:
 
-1. WordPress resolves the first route on the server
-2. The theme injects that route into the frontend through `CURRENT_ROUTE`
-3. React boots with that initial route
-4. `RouteContext` becomes the runtime route source of truth
-5. Client-side navigations fetch future routes through REST
-6. The loader preloads and displays route-specific critical assets
-7. Page transitions coordinate the visual handoff between routes
+- [[Admin Setup]]
+  Explains Site Settings, Theme Settings, language setup, theme locations, media groups, and React template admin fields.
+- [[First Load]]
+  Explains the one-time bootstrap routine used to initialize a fresh ReactWP installation.
+- [[Project Structure]]
+  Explains how `src/`, `configs/`, and `dist/` are organized.
+- [[Customization]]
+  Explains where to customize templates, routes, assets, animations, and SEO.
 
-## Important concepts
+## Extension and maintenance
 
-Some of the most important concepts in the framework are:
+These pages are useful when evolving ReactWP or working on bigger changes:
 
-- `CURRENT_ROUTE`  
-  The initial route payload injected by PHP at boot time
+- [[Adding a Route Type]]
+  Explains how to extend the route system without breaking the route contract.
+- [[Current State]]
+  Summarizes what already feels strong in the framework and what is still evolving.
+- [[Known Limitations]]
+  Lists current tradeoffs and boundaries worth keeping in mind.
 
-- `RouteContext`  
-  The active route source of truth during runtime
+## Practical examples
 
-- `CRITICAL_ASSETS`  
-  The route-aware map of critical fonts and medias exposed to the frontend
+If you want quick copy-paste examples, use:
 
-- `Loader`  
-  The system that preloads, caches, displays, and reveals critical assets
+- [[Recipes]]
 
-- `window.loader`  
-  A technical runtime state object used to coordinate the loader pipeline
+This page includes short examples for tasks such as:
 
-## Notes
+- adding a custom SEO tag
+- declaring critical assets
+- allowing a REST route
+- registering a loader animation
+- registering page transition animations
+- reading fields with `rwp::field()`
 
-This wiki is being built progressively.
+## Suggested reading paths
 
-The goal is not only to document what ReactWP does, but also to make it easier for other developers to understand how the framework is meant to be extended.
+### If you want to understand the framework fast
+
+- [[Getting Started]]
+- [[Project Structure]]
+- [[Routes]]
+- [[Loader]]
+- [[Page Transitions]]
+
+### If you want to customize the frontend experience
+
+- [[Templates]]
+- [[Template Conventions]]
+- [[Assets]]
+- [[Loader]]
+- [[Page Transitions]]
+- [[Customization]]
+
+### If you want to work mostly in PHP
+
+- [[PHP API]]
+- [[Fields and Replacements]]
+- [[Content Queries]]
+- [[Menus]]
+- [[Sources]]
+- [[Sanitizing and Escaping]]
+
+### If you want to extend the framework
+
+- [[Hooks]]
+- [[Globals]]
+- [[REST API]]
+- [[Adding a Route Type]]
+- [[Current State]]
+
+## Philosophy
+
+ReactWP is not trying to disconnect WordPress from the frontend.
+
+It keeps WordPress useful for:
+
+- content
+- query context
+- SEO-sensitive first render
+- ACF-driven data
+- editorial workflows
+
+while giving the frontend a more structured application layer through React.
+
+## Summary
+
+This wiki is organized around three goals:
+
+- explain the framework
+- show where to customize it
+- make it easier to extend without breaking its core ideas
+
+If you are not sure where to begin, start with:
+
+- [[Getting Started]]
+- [[Routes]]
+- [[Loader]]
