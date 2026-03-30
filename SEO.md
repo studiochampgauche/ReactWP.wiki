@@ -9,7 +9,7 @@ ReactWP uses a hybrid SEO model.
 That means:
 
 - WordPress renders the initial SEO tags on first load
-- React updates the SEO tags during client-side navigation
+- React updates the main SEO tags during client-side navigation
 
 This approach keeps the first render server-aware while still allowing the app to behave like a client-side routed experience after boot.
 
@@ -18,6 +18,7 @@ This approach keeps the first render server-aware while still allowing the app t
 The main SEO-related files are:
 
 - `src/plugins/reactwp-seo/template/init.php`
+- `src/plugins/reactwp-seo/template/inc/render.php`
 - `src/themes/reactwp/js/inc/Metas.jsx`
 - `src/themes/reactwp/template/functions.php`
 - `src/mu-plugins/plugins/reactwp/template/inc/routes/rest.php`
@@ -36,8 +37,9 @@ On first load:
 1. WordPress resolves the current queried object
 2. the SEO plugin computes title, description, OG data, robots behavior, and favicon
 3. PHP outputs the SEO tags in the document head
+4. React boots afterwards
 
-This happens before React takes over.
+This means the first render remains fully driven by WordPress context.
 
 ## Client-side navigation
 
@@ -47,7 +49,7 @@ After the app has booted:
 2. `CurrentRouteElement` passes SEO data into `Metas`
 3. `Metas.jsx` updates the head with `react-helmet-async`
 
-This allows client-side route changes to update the visible SEO tags in the DOM.
+This allows client-side route changes to update the visible SEO tags in the DOM without a full page reload.
 
 ## PHP SEO plugin
 
@@ -55,7 +57,11 @@ The main PHP SEO logic lives in:
 
 - `src/plugins/reactwp-seo/template/init.php`
 
-This plugin currently handles:
+The output layer lives in:
+
+- `src/plugins/reactwp-seo/template/inc/render.php`
+
+Together, these files currently handle:
 
 - `wp_robots`
 - `<title>`
@@ -64,8 +70,7 @@ This plugin currently handles:
 - author profile tags
 - article tags
 - favicon output
-
-It uses the current queried object and field values to build the head output.
+- localization of the default `RWP_SEO` frontend object
 
 ## Server-rendered tags
 
@@ -88,17 +93,25 @@ The current PHP system can output tags such as:
 
 This makes the first page load SEO-aware before any client-side rendering is needed.
 
-## Extending server-rendered SEO tags
+## Extending server-rendered tags
 
-ReactWP exposes a filter called `rwp_wp_head` that allows you to modify the server-rendered head tags before they are printed.
+ReactWP exposes a filter called:
 
-This filter receives an associative array of HTML head entries.
+- `rwp_wp_head`
 
-It can be used to:
+This is the main extension point for server-rendered head tags.
+
+It receives an associative array of head entries before they are printed.
+
+That means you can:
 
 - change an existing tag
 - add a new tag
-- remove a tag
+- remove a tag with `unset(...)`
+
+The filter is applied in:
+
+- `src/plugins/reactwp-seo/template/inc/render.php`
 
 Example:
 
@@ -115,6 +128,8 @@ add_filter('rwp_wp_head', function($wp_heads){
 
 });
 ```
+
+Because this array is keyed, it is easy to replace a specific tag without rebuilding the whole head system.
 
 ## SEO data sources
 
@@ -149,7 +164,7 @@ This is one of the reasons WordPress remains valuable in the architecture even t
 
 ## Robots behavior
 
-The PHP SEO plugin also customizes robots behavior through:
+The PHP SEO plugin customizes robots behavior through:
 
 - `wp_robots`
 
@@ -165,6 +180,24 @@ This logic applies differently depending on whether the context is:
 - a post
 - a user
 - a taxonomy term
+
+## Extending robots behavior
+
+Because ReactWP uses WordPress' native `wp_robots` filter, you can extend or override the robots rules in your project.
+
+Example:
+
+```php
+add_filter('wp_robots', function($robots){
+
+    $robots['max-snippet'] = 'large';
+
+    return $robots;
+
+});
+```
+
+This is the right place to add project-specific robots behavior on top of the default ReactWP SEO logic.
 
 ## Route SEO payload
 
@@ -182,13 +215,19 @@ The route payload typically exposes:
 - OG image
 - and a `pageName` fallback
 
+This is the bridge between the PHP route layer and the React SEO layer.
+
 ## `RWP_SEO`
 
 The client-side SEO system also relies on a global called:
 
 - `RWP_SEO`
 
-This object provides site-level fallback values such as:
+This object is localized in:
+
+- `src/plugins/reactwp-seo/template/inc/render.php`
+
+It provides site-level fallback values such as:
 
 - blog name
 - default description
@@ -242,6 +281,19 @@ The current React SEO layer renders:
 
 This is enough to keep route-visible head information aligned during client-side navigation.
 
+## What stays PHP-driven
+
+Some SEO behavior still belongs primarily to the PHP side.
+
+Examples include:
+
+- the first-render head output
+- robots directives
+- favicon output
+- context-sensitive tags tied directly to WordPress query state
+
+This is a normal and useful part of ReactWP's hybrid model.
+
 ## Fallback rules
 
 The client-side layer currently uses fallback logic such as:
@@ -252,22 +304,13 @@ The client-side layer currently uses fallback logic such as:
 
 This keeps the system relatively resilient even when a route has incomplete SEO data.
 
-## Current limitations
-
-At the current stage:
-
-- the most complete SEO output still comes from the initial PHP render
-- the React layer focuses on the main route-changing tags
-- favicon output is still PHP-driven
-- client-side SEO depends on the route payload exposing the needed fields
-
-This is a normal tradeoff for a hybrid system.
-
 ## Where to customize SEO
 
 If you want to customize SEO behavior:
 
 - change server-side rules in `src/plugins/reactwp-seo/template/init.php`
+- change server-side head output through `rwp_wp_head`
+- change robots behavior through `wp_robots`
 - change route SEO payload assembly in `src/themes/reactwp/template/functions.php`
 - change runtime route SEO payload assembly in `src/mu-plugins/plugins/reactwp/template/inc/routes/rest.php`
 - change client-side rendering in `src/themes/reactwp/js/inc/Metas.jsx`
@@ -284,6 +327,14 @@ The initial render is the most important SEO-sensitive moment.
 
 Use WordPress context to your advantage there.
 
+### Use `rwp_wp_head` for server-side meta customization
+
+If you need to add, replace, or remove head tags, prefer using the dedicated filter instead of editing the plugin output directly.
+
+### Use `wp_robots` for robots directives
+
+Robots behavior already goes through WordPress' native filter system, so extend it there.
+
 ### Let React handle route updates cleanly
 
 Once the app owns the route, the client-side head should update predictably and only for the tags the route layer is responsible for.
@@ -299,11 +350,14 @@ ReactWP SEO is hybrid by design.
 It works like this:
 
 - PHP renders the first SEO head using WordPress context
+- `rwp_wp_head` lets you modify the server-rendered head entries
+- `wp_robots` lets you extend robots behavior
 - route payloads carry SEO data into the frontend
-- React updates the head during client-side navigation with `Metas.jsx`
+- React updates the main head tags during client-side navigation with `Metas.jsx`
 
 In short:
 
 - WordPress owns the initial SEO truth
 - React keeps the head in sync after navigation
-- route payloads act as the bridge between both layers
+- route payloads bridge both layers
+- `rwp_wp_head` and `wp_robots` are the main extension points on the PHP side
