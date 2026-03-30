@@ -193,7 +193,3 @@ The key ideas are:
 - keep the route payload and template registry aligned
 - use `Default` as the fallback
 - consider fixed contextual names like `Author` and `Term` where appropriate
-
-In short:
-
-- `TEMPLATE-CONVENTIONS.md` is about keeping the template layer understandable across PHP, ACF, routes, and React
