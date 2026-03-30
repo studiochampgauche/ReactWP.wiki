@@ -92,7 +92,7 @@ These pages are useful when evolving ReactWP or working on bigger changes:
   Explains how to extend the route system without breaking the route contract.
 - [[Current State]]
   Summarizes what already feels strong in the framework and what is still evolving.
-- [[Known Limitations]]
+- [[Limitations]]
   Lists current tradeoffs and boundaries worth keeping in mind.
 
 ## Practical examples
