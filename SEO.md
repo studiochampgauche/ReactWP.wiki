@@ -88,6 +88,34 @@ The current PHP system can output tags such as:
 
 This makes the first page load SEO-aware before any client-side rendering is needed.
 
+## Extending server-rendered SEO tags
+
+ReactWP exposes a filter called `rwp_wp_head` that allows you to modify the server-rendered head tags before they are printed.
+
+This filter receives an associative array of HTML head entries.
+
+It can be used to:
+
+- change an existing tag
+- add a new tag
+- remove a tag
+
+Example:
+
+```php
+add_filter('rwp_wp_head', function($wp_heads){
+
+    $wp_heads['custom_meta'] = '<meta name="my-meta" content="hello">';
+
+    unset($wp_heads['favicon']);
+
+    $wp_heads['description'] = '<meta name="description" content="Custom description">';
+
+    return $wp_heads;
+
+});
+```
+
 ## SEO data sources
 
 The SEO system currently resolves values from several places:
