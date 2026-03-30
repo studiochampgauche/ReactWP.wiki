@@ -17,7 +17,7 @@ If you are new to ReactWP, start with these pages:
 - [[Getting Started]]
 - [[Project Structure]]
 - [[Current State]]
-- [[Known Limitations]]
+- [[Limitations]]
 
 Then continue with the core runtime docs:
 
