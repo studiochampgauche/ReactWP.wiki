@@ -24,8 +24,8 @@ If you are opening the project for the first time, the main goal is to:
 You will typically need:
 
 - Node.js
-* For local only
-* Tested with version 20.12.2 to 24.14.0
+--For local only
+--Tested with version 20.12.2 to 24.14.0
 - PHP 8.1+
 - ACF License Key
 - a local server such as Laragon, MAMP, Valet, or similar
