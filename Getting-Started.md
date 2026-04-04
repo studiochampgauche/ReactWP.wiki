@@ -95,8 +95,15 @@ To build the project in development mode:
 ```bash
 npm run build
 ```
-
 This builds the theme, plugins, and mu-plugins into the `dist/` WordPress installation.
+
+You can also build specific parts only:
+
+```bash
+npm run build:themes
+npm run build:plugins
+npm run build:mu-plugins
+```
 
 ## Watch mode
 
