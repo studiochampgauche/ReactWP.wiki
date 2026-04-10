@@ -26,7 +26,8 @@ You will typically need:
 - Node.js for local only (Tested with version 20.12.2 to 24.14.0)
 - PHP 8.1+
 - ACF License Key
-- a local server such as Laragon, MAMP, Valet, or similar
+- The Polylang Plugin if you want a multilingual website
+- A local server such as Laragon, MAMP, Valet, or similar
 
 ReactWP currently expects a WordPress-style local setup where the built site can live inside `dist/`.
 
