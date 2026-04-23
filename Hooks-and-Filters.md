@@ -1,0 +1,187 @@
+## Role
+
+ReactWP exposes a small set of starter-level filters that projects are expected to use instead of patching runtime internals directly.
+
+These filters are some of the most important extension points in the starter.
+
+## Main Public Filters
+
+- `rwp_system`
+- `rwp_bootstrap`
+- `rwp_route_payload`
+- `rwp_wp_head`
+- `rwp_critical_fonts`
+- `rwp_critical_medias`
+- `rwp_no_critical_medias`
+- `rwp_allowed_rest_routes`
+
+## `rwp_system`
+
+Use this filter to extend or alter the `system` payload.
+
+Signature:
+
+```php
+add_filter('rwp_system', function($system){
+    // ...
+    return $system;
+});
+```
+
+Use it for:
+
+- extra URLs
+- environment flags
+- theme-level runtime settings
+
+## `rwp_bootstrap`
+
+Use this filter to extend the full bootstrap payload before it is injected into the page.
+
+Signature:
+
+```php
+add_filter('rwp_bootstrap', function($payload, $route){
+    // ...
+    return $payload;
+}, 10, 2);
+```
+
+Use it when you need to add project-wide frontend data.
+
+## `rwp_route_payload`
+
+Use this filter to modify the normalized route payload before it is returned.
+
+Signature:
+
+```php
+add_filter('rwp_route_payload', function($payload, $object){
+    // ...
+    return $payload;
+}, 10, 2);
+```
+
+Use it for:
+
+- adding route-level data
+- changing route-level flags
+- augmenting `data`, `seo`, or other payload fields
+
+`$object` can be a:
+
+- `WP_Post`
+- `WP_Term`
+- `WP_User`
+- `null` for 404 payloads
+
+## `rwp_wp_head`
+
+Use this filter to add or change head tags that must work both:
+
+- on direct page load
+- after React navigation
+
+Signature:
+
+```php
+add_filter('rwp_wp_head', function($wp_heads, $context = []){
+    // ...
+    return $wp_heads;
+}, 10, 2);
+```
+
+See [Head and SEO](./head-and-seo.md) for the full behavior and the `$context` structure.
+
+## `rwp_critical_fonts`
+
+Use this filter to define the critical font groups exposed to the loader runtime.
+
+Signature:
+
+```php
+add_filter('rwp_critical_fonts', function($fonts){
+    // ...
+    return $fonts;
+});
+```
+
+Typical shape:
+
+```php
+add_filter('rwp_critical_fonts', function($fonts){
+
+    $fonts['all'] = [
+        '400 1rem "Suisse Intl"',
+        '600 1rem "Suisse Intl"',
+    ];
+
+    $fonts['home'] = [
+        '700 1rem "Suisse Intl"',
+    ];
+
+    return $fonts;
+
+});
+```
+
+## `rwp_critical_medias`
+
+Use this filter to register critical media groups for the loader runtime.
+
+Signature:
+
+```php
+add_filter('rwp_critical_medias', function($medias){
+    // ...
+    return $medias;
+});
+```
+
+## `rwp_no_critical_medias`
+
+Use this filter to register deferred media groups.
+
+Signature:
+
+```php
+add_filter('rwp_no_critical_medias', function($medias){
+    // ...
+    return $medias;
+});
+```
+
+For both media filters, ReactWP expects grouped arrays keyed by media group name.
+
+## `rwp_allowed_rest_routes`
+
+ReactWP restricts REST access for guests by default and lets specific routes through.
+
+Use this filter to allow additional public REST routes.
+
+Signature:
+
+```php
+add_filter('rwp_allowed_rest_routes', function($routes){
+    $routes[] = '/my-plugin/v1/public-endpoint';
+    return $routes;
+});
+```
+
+Use it only when a route must remain accessible to unauthenticated visitors.
+
+## Default Theme Examples
+
+The default theme already exposes starter-level examples in:
+
+- `src/themes/reactwp/template/functions.php`
+
+That file is the recommended place for project-specific filter usage.
+
+## Recommendation
+
+When possible:
+
+- use these filters first
+- keep runtime internals stable
+- keep project customizations in the theme or project-level plugin layer
