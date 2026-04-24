@@ -44,7 +44,7 @@ npm run prod:themes
 
 - `build` runs the project pipeline in development mode
 - `watch` keeps themes, plugins, and mu-plugins rebuilding as files change
-- `prod` runs production builds with JS minification, CSS compression, copied theme media optimization, and precompressed asset variants when they are smaller
+- `prod` runs production builds with JS minification, CSS compression, and copied theme image optimization
 - `get:core` refreshes WordPress core inside `dist/`
 
 The project pipeline delegates work to smaller scripts, mainly:
@@ -98,7 +98,6 @@ In practice:
 - theme PHP templates are copied into `dist/wp-content/themes/...`
 - bundled JS and asset files are emitted into `assets/`
 - copied theme media stays in matching `assets/fonts`, `assets/images`, `assets/videos`, `assets/audios`, or `assets/others` folders
-- production theme builds also emit `.br` and `.gz` sidecars for copied media assets and compiled theme CSS when those variants are smaller
 - plugins and mu-plugins are copied into their WordPress destinations
 
 ## `get:core`
