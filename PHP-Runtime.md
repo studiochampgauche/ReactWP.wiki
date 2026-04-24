@@ -12,7 +12,7 @@ The shared runtime lives in the ReactWP mu-plugin:
 - `inc/runtime/FieldGroups.php`
 - `inc/routes/rest.php`
 
-For the high-level role of the mu-plugin and bundled plugins, see [Architecture](./architecture.md).
+For the high-level role of the mu-plugin and bundled plugins, see [Architecture](./Architecture).
 
 ## RouteResolver
 
@@ -86,9 +86,9 @@ ReactWP exposes a few runtime filters that are important when you need to custom
 
 If you need to add or change meta tags, canonical tags, Open Graph tags, or other custom head markup that must also work after React navigation, use `rwp_wp_head`.
 
-For the full `rwp_wp_head` behavior and context payload, see [Head and SEO](./head-and-seo.md).
+For the full `rwp_wp_head` behavior and context payload, see [Head and SEO](./Head-and-SEO).
 
 For the full payload structure and the public starter filters, see:
 
-- [Bootstrap and Route Payloads](./bootstrap-and-route-payloads.md)
-- [Hooks and Filters](./hooks-and-filters.md)
+- [Bootstrap and Route Payloads](./Bootstrap-and-Route-Payloads)
+- [Hooks and Filters](./Hooks-and-Filters)
