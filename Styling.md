@@ -76,15 +76,9 @@ is expected to end up in:
 
 The theme style pipeline copies theme media directories from `src/themes/<theme>/medias/` into the matching `dist/.../assets/` folders before Sass output is written.
 
-In `prod`, the same pipeline also:
+In `prod`, the same pipeline also optimizes copied `.jpg`, `.jpeg`, `.png`, `.gif`, and `.svg` files in place.
 
-- optimizes copied `.jpg`, `.jpeg`, `.png`, `.gif`, and `.svg` files in place
-- emits `.br` and `.gz` sidecar files for copied assets when those variants are smaller
-- applies that sidecar precompression to fonts, audio, video, and other copied files too, without changing the original extension
-
-ReactWP does not transcode media into new codecs during this step. Audio and video stay as their original source files; the production pipeline only adds precompressed variants when they are worth keeping.
-
-To make browsers use `.br` or `.gz`, your server still needs to be configured to serve precompressed assets.
+Fonts, audio, video, and other copied assets are still copied as-is. ReactWP does not transcode them or generate precompressed variants for them during the theme style build.
 
 ### `inc/_functions.scss`
 
