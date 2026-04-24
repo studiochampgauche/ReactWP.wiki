@@ -75,6 +75,39 @@ Use it for:
 - `WP_User`
 - `null` for 404 payloads
 
+Example: route a query-string variant to a dedicated template:
+
+```php
+add_filter('rwp_route_payload', function($payload, $object){
+
+    $query = isset($payload['query']) && is_array($payload['query'])
+        ? $payload['query']
+        : [];
+
+    if(!array_key_exists('s', $query)){
+        return $payload;
+    }
+
+    $search_term = trim((string)$query['s']);
+
+    $payload['type'] = 'search';
+    $payload['template'] = 'Search';
+    $payload['pageName'] = $search_term !== ''
+        ? 'Search: ' . $search_term
+        : 'Search';
+
+    $payload['data']['searchTerm'] = $search_term;
+    $payload['data']['isSearchRoute'] = true;
+
+    return $payload;
+
+}, 10, 2);
+```
+
+This works because ReactWP treats `pathname + search` as route identity.
+
+The `array_key_exists('s', $query)` check is important if you want `?s=` to use the same template as `?s=test`.
+
 ## `rwp_wp_head`
 
 Use this filter to add or change head tags that must work both:
@@ -91,7 +124,7 @@ add_filter('rwp_wp_head', function($wp_heads, $context = []){
 }, 10, 2);
 ```
 
-See [Head and SEO](./head-and-seo.md) for the full behavior and the `$context` structure.
+See [Head and SEO](./Head-and-SEO) for the full behavior and the `$context` structure.
 
 ## `rwp_critical_fonts`
 
