@@ -74,7 +74,7 @@ This file contains viewport conversion helpers:
 - `lvh`
 - `dvh`
 
-These are useful when a project still wants SCSS-side viewport math instead of writing `clamp()` and raw viewport units by hand everywhere.
+These are useful when a project still wants SCSS-side viewport math instead of writing raw viewport units by hand everywhere.
 
 ### `inc/_mixins.scss`
 
