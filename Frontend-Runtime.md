@@ -103,7 +103,7 @@ const Default = ({ route, site, theme, system, navigation }) => {
 
 Notes:
 
-- `route` is the most important prop and contains the active route payload, including values such as `path`, `template`, `data`, `seo`, and `head`
+- `route` is the most important prop and contains the active route payload, including values such as `path`, `search`, `query`, `template`, `data`, `seo`, and `head`
 - `site`, `theme`, `system`, and `navigation` come from the shared bootstrap runtime
 - if a project needs more standard props for every template, `App.jsx` is the place where those props are injected
 
@@ -148,7 +148,7 @@ See [Page Transitions](./Page-Transitions).
 
 The route hook and the loader decide when those routes should be prepared, revealed, and followed by deferred downloads.
 
-`RouteService.js` also keeps an in-memory cache of visited route payloads for the current session.
+`RouteService.js` also keeps an in-memory cache of visited route payloads for the current session, keyed by normalized pathname plus normalized search string.
 
 See [Routing and Navigation](./Routing-and-Navigation).
 
