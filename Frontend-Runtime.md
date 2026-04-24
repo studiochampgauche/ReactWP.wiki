@@ -28,7 +28,7 @@ Common values:
 - `runtime.navigation`
 - `runtime.route`
 
-For the full payload contract, see [Bootstrap and Route Payloads](./bootstrap-and-route-payloads.md).
+For the full payload contract, see [Bootstrap and Route Payloads](./Bootstrap-and-Route-Payloads).
 
 ## Example
 
@@ -122,7 +122,7 @@ Projects should customize loader behavior through:
 
 - `src/themes/reactwp/js/inc/config/configureLoader.js`
 
-See [Loader](./loader.md).
+See [Loader](./Loader).
 
 ## Page Transitions
 
@@ -140,7 +140,7 @@ Projects should customize this through:
 
 - `src/themes/reactwp/js/inc/config/configurePageTransition.js`
 
-See [Page Transitions](./page-transitions.md).
+See [Page Transitions](./Page-Transitions).
 
 ## Route Fetching
 
@@ -150,7 +150,7 @@ The route hook and the loader decide when those routes should be prepared, revea
 
 `RouteService.js` also keeps an in-memory cache of visited route payloads for the current session.
 
-See [Routing and Navigation](./routing-and-navigation.md).
+See [Routing and Navigation](./Routing-and-Navigation).
 
 ## Smooth Scrolling And Shell Boundaries
 
@@ -165,7 +165,7 @@ Anything that must stay fixed outside the transformed scroll layer should mount 
 
 That is why `Header.jsx` uses a portal mount instead of staying inside the smoother tree.
 
-See [Theme Shell and Scroll](./theme-shell-and-scroll.md).
+See [Theme Shell and Scroll](./Theme-Shell-and-Scroll).
 
 ## Motion Helpers
 
