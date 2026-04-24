@@ -16,7 +16,7 @@ reactwp-v3/
 - build scripts
 - installed Node dependencies
 
-See [Build Tooling](./build-tooling.md).
+See [Build Tooling](./Build-Tooling).
 
 ## `dist/`
 
@@ -76,7 +76,7 @@ Inside the default theme:
 
 Inside `scss/`, the project keeps the permanent base separate from template-owned screen styles so shipped starter visuals can be replaced without touching the runtime-safe base.
 
-For the component layer, see [Components](./components.md).
+For the component layer, see [Components](./Components).
 
 ## Theme Runtime Layout
 
