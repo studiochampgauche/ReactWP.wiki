@@ -4,7 +4,6 @@
 reactwp-v3/
 |-- configs/
 |-- dist/
-|-- docs/
 `-- src/
 ```
 
