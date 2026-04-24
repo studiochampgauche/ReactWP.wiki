@@ -178,10 +178,10 @@ Use the right layer for the right job:
 
 ## Recommended Reading
 
-- [Project Structure](./project-structure.md)
-- [PHP Runtime](./php-runtime.md)
-- [Bootstrap and Route Payloads](./bootstrap-and-route-payloads.md)
-- [Hooks and Filters](./hooks-and-filters.md)
-- [Frontend Runtime](./frontend-runtime.md)
-- [Routing and Navigation](./routing-and-navigation.md)
-- [Theme Shell and Scroll](./theme-shell-and-scroll.md)
+- [Project Structure](./Project-Structure)
+- [PHP Runtime](./PHP-Runtime)
+- [Bootstrap and Route Payloads](./Bootstrap-and-Route-Payloads)
+- [Hooks and Filters](./Hooks-and-Filters)
+- [Frontend Runtime](./Frontend-Runtime)
+- [Routing and Navigation](./Routing-and-Navigation)
+- [Theme Shell and Scroll](./Theme-shell-and-Scroll)
