@@ -61,6 +61,31 @@ This file currently exposes lightweight path variables:
 
 Use it when you want a central place for asset-relative SCSS values.
 
+In the default theme pipeline, those paths are intended to resolve from the compiled stylesheet in `assets/css/`, so they point to:
+
+- `../fonts/`
+- `../images/`
+
+That means a font file stored in:
+
+- `src/themes/reactwp/medias/fonts/PPNeueMontreal-Regular.woff2`
+
+is expected to end up in:
+
+- `dist/wp-content/themes/reactwp/assets/fonts/PPNeueMontreal-Regular.woff2`
+
+The theme style pipeline copies theme media directories from `src/themes/<theme>/medias/` into the matching `dist/.../assets/` folders before Sass output is written.
+
+In `prod`, the same pipeline also:
+
+- optimizes copied `.jpg`, `.jpeg`, `.png`, `.gif`, and `.svg` files in place
+- emits `.br` and `.gz` sidecar files for copied assets when those variants are smaller
+- applies that sidecar precompression to fonts, audio, video, and other copied files too, without changing the original extension
+
+ReactWP does not transcode media into new codecs during this step. Audio and video stay as their original source files; the production pipeline only adds precompressed variants when they are worth keeping.
+
+To make browsers use `.br` or `.gz`, your server still needs to be configured to serve precompressed assets.
+
 ### `inc/_functions.scss`
 
 This file contains viewport conversion helpers:
