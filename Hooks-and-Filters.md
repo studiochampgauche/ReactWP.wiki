@@ -171,6 +171,49 @@ add_filter('rwp_critical_medias', function($medias){
 });
 ```
 
+Each group entry can include:
+
+- `type`: `image`, `video`, or `audio`
+- `src`: the main source URL
+- `target`: a selector, a DOM node, or an array of selectors/nodes
+- `sources`: optional alternative sources with their own attributes such as `media`, `type`, or `sizes`
+- any DOM props that make sense for the rendered element, such as `alt`, `className`, `poster`, `muted`, `loop`, `controls`, `autoplay`, or `playsInline`
+
+Example:
+
+```php
+add_filter('rwp_critical_medias', function($medias){
+
+    $medias['home'] = [
+        [
+            'type' => 'image',
+            'src' => '/wp-content/uploads/2026/04/hero-desktop.jpg',
+            'target' => [
+                '#hero .media-slot',
+                '#hero .media-slot--fallback'
+            ],
+            'alt' => 'Hero image',
+            'className' => 'hero-image',
+            'sources' => [
+                [
+                    'src' => '/wp-content/uploads/2026/04/hero-mobile.jpg',
+                    'media' => '(max-width: 767px)'
+                ],
+                [
+                    'src' => '/wp-content/uploads/2026/04/hero-desktop.jpg',
+                    'media' => '(min-width: 768px)'
+                ]
+            ]
+        ]
+    ];
+
+    return $medias;
+
+});
+```
+
+During the critical display phase, ReactWP downloads the entry, resolves the target, renders the right media element, and only then lets the route finish its critical reveal.
+
 ## `rwp_no_critical_medias`
 
 Use this filter to register deferred media groups.
