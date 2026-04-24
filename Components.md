@@ -358,4 +358,4 @@ Each normalized item can include:
 - `classes`
 - `children`
 
-If you need the full menu flow, see [Content and Menus](./content-and-menus.md).
+If you need the full menu flow, see [Content and Menus](./Content-and-Menus).
