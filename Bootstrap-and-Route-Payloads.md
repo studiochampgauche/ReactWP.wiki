@@ -248,4 +248,4 @@ If you need to add data to the bootstrap or route payloads, the main extension p
 - `rwp_route_payload`
 - `rwp_wp_head`
 
-See [Hooks and Filters](./hooks-and-filters.md).
+See [Hooks and Filters](./Hooks-and-Filters).
