@@ -182,6 +182,26 @@ Examples:
 - `/starter-guide/`
 - `/services/design/`
 
+### `search`
+
+The normalized query string for the route, without the hash fragment.
+
+Examples:
+
+- `` (empty string)
+- `?s=test`
+- `?category=design&page=2`
+
+### `query`
+
+The parsed query object for the route.
+
+Examples:
+
+- `{}`
+- `{ s: 'test' }`
+- `{ category: 'design', page: '2' }`
+
 ### `url`
 
 The full URL for the route.
@@ -226,7 +246,7 @@ An optional array of rendered head tags.
 
 If present, the frontend uses it to re-sync the document head after navigation.
 
-See [Head and SEO](./head-and-seo.md).
+See [Head and SEO](./Head-and-SEO).
 
 ## Why This Matters
 
