@@ -45,13 +45,18 @@ The frontend usually reaches it through:
 
 ## Route Cache
 
-`RouteService.js` keeps an in-memory `Map` keyed by normalized path.
+`RouteService.js` keeps an in-memory `Map` keyed by normalized pathname plus normalized search string.
 
 That means:
 
 - revisiting a page in the same session can reuse the existing payload
 - a hover-prefetched route can be available faster on click
 - back and forward navigation can also benefit from the same cached payload
+
+Hashes are not part of route identity. ReactWP treats:
+
+- `pathname + search` as the route key
+- `hash` as local scroll state
 
 ## Important Cache Limitation
 
