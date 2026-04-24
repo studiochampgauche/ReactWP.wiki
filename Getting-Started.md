@@ -68,7 +68,7 @@ That file is imported directly by the `Default` and `NotFound` React templates, 
 
 Once the site boots correctly, read these pages next:
 
-1. [Project Structure](./project-structure.md)
-2. [Architecture](./architecture.md)
-3. [Frontend Runtime](./frontend-runtime.md)
-4. [Routing and Navigation](./routing-and-navigation.md)
+1. [Project Structure](./Project-Structure)
+2. [Architecture](./Architecture)
+3. [Frontend Runtime](./Frontend-Runtime)
+4. [Routing and Navigation](./Routing-and-Navigation)
