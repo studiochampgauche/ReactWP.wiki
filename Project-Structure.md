@@ -106,7 +106,7 @@ Those files define:
 - critical inline shell styles
 - theme-level filters
 
-See [Theme Shell and Scroll](./theme-shell-and-scroll.md).
+See [Theme Shell and Scroll](./Theme-Shell-and-Scroll).
 
 ## Safe Runtime Configuration Files
 
