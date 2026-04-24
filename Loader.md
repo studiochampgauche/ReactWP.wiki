@@ -14,6 +14,7 @@ as related but distinct concerns.
 ## Main Files
 
 - `src/themes/reactwp/js/inc/Loader.js`
+- `src/themes/reactwp/js/inc/Cache.js`
 - `src/themes/reactwp/js/inc/config/configureLoader.js`
 
 ## Responsibilities
@@ -24,7 +25,9 @@ The loader runtime is responsible for:
 - preloading the active route template
 - preloading critical fonts
 - preloading critical media
+- rendering critical media into its declared target before the route reveal finishes
 - starting non-critical media downloads after the route is ready
+- rendering deferred media after the critical reveal is complete
 
 It is also the runtime that merges the route's declared media groups with the global `all` group from the bootstrap payload.
 
@@ -81,7 +84,7 @@ These values are Promises and can be used with `.then()`:
 ### Meaning Of Each Promise
 
 - `window.loader.init`: first-load lifecycle only. Resolves when the initial critical route is ready and the initial loader animation is resolved.
-- `window.loader.criticalDisplay`: resolves when the current route can be revealed.
+- `window.loader.criticalDisplay`: resolves only after the critical route batch is downloaded, the route is ready, and critical medias have been rendered into their targets.
 - `window.loader.noCriticalDisplay`: resolves when the non-critical display phase is finished.
 - `window.loader.template`: resolves when the current route template chunk is ready.
 - `window.loader.criticalFonts`: resolves when the critical font loading phase is finished.
@@ -148,6 +151,8 @@ The loader keeps request maps for:
 
 That means repeated visits in the same session can reuse work that has already been prepared.
 
+`Cache.js` also keeps browser-side media cache entries and in-memory blob URLs so critical media can be downloaded once and then reused by the loader runtime.
+
 This is separate from the route payload cache in `RouteService.js`.
 
 ## Failure Behavior
@@ -157,6 +162,36 @@ The loader uses a tolerant strategy for asset preparation.
 Critical and deferred batches resolve after their loading attempts settle. In other words, the runtime does not require every asset request to succeed before moving forward.
 
 This keeps route changes from hanging forever because of one failed media request.
+
+If a media entry has no matching `target`, ReactWP still treats the download as complete, but skips the DOM replacement step for that entry.
+
+## Media Entry Shape
+
+Critical and deferred media groups can register entries such as:
+
+```php
+[
+    'type' => 'image',
+    'src' => '/wp-content/uploads/2026/04/hero-desktop.jpg',
+    'target' => '#hero .media-slot',
+    'alt' => 'Hero image',
+    'sources' => [
+        [
+            'src' => '/wp-content/uploads/2026/04/hero-mobile.jpg',
+            'media' => '(max-width: 767px)'
+        ]
+    ]
+]
+```
+
+Supported concepts include:
+
+- `image`, `video`, and `audio`
+- `target` as a selector, DOM node, or array of selectors/nodes
+- `sources` for image `<picture>` sources or media `<source>` children
+- normal DOM props that should land on the rendered element
+
+That means a critical media entry can do more than just “download this URL”. It can also replace a placeholder node with the final media element at the right moment in the route lifecycle.
 
 ## Reduced Motion
 
